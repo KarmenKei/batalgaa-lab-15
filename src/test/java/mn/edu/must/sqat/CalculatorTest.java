@@ -50,6 +50,11 @@ class CalculatorTest {
     }
 
     @Test
+    void multiplyTwoNegatives() {
+        assertEquals(12, calc.multiply(-4, -3));
+    }
+
+    @Test
     void divideEvenly() {
         assertEquals(5, calc.divide(10, 2));
     }
@@ -60,7 +65,14 @@ class CalculatorTest {
     }
 
     @Test
+    void divideByNeighborsOfZero() {
+        assertEquals(-7, calc.divide(7, -1));
+        assertEquals(7, calc.divide(7, 1));
+    }
+
+    @Test
     void divideByZeroThrows() {
-        assertThrows(IllegalArgumentException.class, () -> calc.divide(10, 0));
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> calc.divide(10, 0));
+        assertEquals("0-д хуваах боломжгүй", error.getMessage());
     }
 }
